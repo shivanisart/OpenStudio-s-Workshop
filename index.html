@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Book a workshop at HVA Studios</title></head><body>
+<header class="nav"><div><a class="logo l" href="index.html" aria-label="HVA home">[HVA LOGO]</a><strong>HVA Studios</strong><a class="l" href="index.html">Workshops</a><a class="l" href="hold.html">Hold a workshop</a></div></header>
+<main class="wrap">
+<div class="top"><h1>Book a workshop at HVA Studios</h1><p>Pick a day to see what's on at our creative hub in Welwyn Garden City. Tea and biscuits are provided at every workshop.</p><span class="sm">You'll be asked to log in when you book, so we know who is coming.</span></div>
+<div class="cols"><div class="box"><div id="cal"></div><p class="sm" style="margin-top:12px"><i class="dt"></i> Day with a workshop</p></div><div class="box" id="day" hidden></div></div>
+<div class="strip"><div><strong>Would you like to run your own workshop?</strong><p class="sm">Hire HVA Studios by the slot and we'll list your workshop here.</p></div><a class="btn g" href="hold.html">Hold a workshop</a></div>
+</main>
+<p class="foot">Demo: workshops are saved in this browser only, and payment is not connected yet. On the live site payment goes through WooCommerce. <button type="button" id="reset">Reset demo data</button></p>
+<script src="app.js"></script>
+<script>
+let ym = todayIso().slice(0, 7), sel = '';
+function card(w) { const l = left(w); return `<div class="wk">${thumb(w)}<div class="tx"><span>${esc(w.slot)}</span><strong>${esc(w.title)}</strong><span>Led by ${esc(w.host)}</span><span>${money(w.price)} per participant · ${l ? l + ' places left' : 'Fully booked'}</span></div><a class="btn${l ? '' : ' g'}" href="workshop.html?id=${w.id}">${l ? 'View &amp; book' : 'Fully booked'}</a></div>`; }
+function draw() {
+  cal($('#cal'), { ym, sel, onPick: d => { sel = d; draw(); }, onNav: v => { ym = v; draw(); } });
+  const day = $('#day'); if (!sel) { day.hidden = true; return; }
+  day.hidden = false;
+  const ws = all().filter(w => w.date === sel).sort((a, b) => a.slot < b.slot ? -1 : 1);
+  day.innerHTML = `<h2>${fmt(sel)}</h2><span class="lbl">Workshops on this day</span>` + (ws.map(card).join('') || '<p class="sm">No workshops on this day yet.</p>');
+}
+draw();
+</script></body></html>
