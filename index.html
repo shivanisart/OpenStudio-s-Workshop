@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Attend a workshop at HVA Studios</title></head><body>
+<header class="nav"><div><a class="logo l" href="index.html" aria-label="HVA home">[HVA LOGO]</a><strong>HVA Studios</strong><a class="l" href="index.html">Attend</a><a class="l" href="hold.html">Conduct a workshop</a></div></header>
+<main class="wrap">
+<div class="top"><h1>Attend a workshop at HVA Studios</h1><p>Pick a day to see what's on at our creative hub in Welwyn Garden City. Tea and biscuits are provided at every workshop.</p><span class="sm">You'll be asked to log in when you book, so we know who is coming.</span></div>
+<form class="box" id="srch"><strong>Find a workshop</strong>
+<div class="srow"><label class="f">Lead artist<input id="qa" type="search" placeholder="Name of the lead artist"></label><label class="f">Workshop title<input id="qt" type="search" placeholder="Title of the workshop"></label><label class="f">Type of workshop<select id="qy"><option value="">All types</option></select></label></div>
+<p style="margin-top:12px"><button type="button" class="btn g" id="clr">Clear search</button> <span class="sm">Or pick a day on the calendar.</span></p></form>
+<div class="box" id="bk" hidden></div>
+<div class="cols"><div class="box"><div id="cal"></div><p class="sm" style="margin-top:12px"><i class="dt"></i> Day with a workshop</p></div><div class="box" id="day" hidden></div></div>
+<div class="strip"><div><strong>Would you like to conduct your own workshop?</strong><p class="sm">Hire HVA Studios by the slot and we'll list your workshop here.</p></div><a class="btn g" href="hold.html">Conduct a workshop</a></div>
+</main>
+<p class="foot">Demo: workshops are saved in this browser only, and payment is not connected yet. On the live site payment goes through WooCommerce. <button type="button" id="reset">Reset demo data</button></p>
+<script src="app.js"></script>
+<script>
+let ym = todayIso().slice(0, 7), sel = '';
+const qs = () => ({ a: $('#qa').value.trim().toLowerCase(), t: $('#qt').value.trim().toLowerCase(), y: $('#qy').value });
+const match = w => { const f = qs(); return (!f.a || (w.host || '').toLowerCase().includes(f.a)) && (!f.t || (w.title || '').toLowerCase().includes(f.t)) && (!f.y || w.type === f.y); };
+function fillTypes() { const cur = $('#qy').value; $('#qy').innerHTML = '<option value="">All types</option>' + typesInUse().map(t => `<option${t === cur ? ' selected' : ''}>${esc(t)}</option>`).join(''); }
+function card(w, showDate) { const l = left(w); return `<div class="wk">${thumb(w)}<div class="tx"><span>${showDate ? fmt(w.date) + ' · ' : ''}${esc(w.slot)}${w.type ? ' · ' + esc(w.type) : ''}</span><strong>${esc(w.title)}</strong><span>Led by ${esc(w.host)}</span><span>${money(w.price)} per participant · ${l ? l + ' places left' : 'Fully booked'}</span></div><a class="btn${l ? '' : ' g'}" href="workshop.html?id=${w.id}">${l ? 'View &amp; book' : 'Fully booked'}</a></div>`; }
+function draw() {
+  fillTypes();
+  cal($('#cal'), { ym, sel, filter: match, onPick: d => { sel = d; draw(); }, onNav: v => { ym = v; draw(); } });
+  const f = qs(), active = f.a || f.t || f.y, day = $('#day');
+  if (!sel && !active) { day.hidden = true; return; }
+  day.hidden = false;
+  const ws = all().filter(match).filter(w => sel ? w.date === sel : w.date >= todayIso()).sort((a, b) => (a.date + a.slot) < (b.date + b.slot) ? -1 : 1);
+  day.innerHTML = `<h2>${sel ? fmt(sel) : ws.length + ' workshop' + (ws.length === 1 ? '' : 's') + ' found'}</h2><span class="lbl">${active ? 'Matching your search' : 'Workshops on this day'}</span>` + (ws.map(w => card(w, !sel)).join('') || '<p class="sm">No workshops found.</p>');
+}
+$('#srch').onsubmit = e => e.preventDefault();
+$('#srch').addEventListener('input', draw); $('#srch').addEventListener('change', draw);
+$('#clr').onclick = () => { $('#qa').value = ''; $('#qt').value = ''; $('#qy').value = ''; sel = ''; draw(); };
+function bookingsBox() {
+  const ws = all(), el = $('#bk'), rows = getB().map(b => ({ b, w: ws.find(x => x.id === b.wid) })).filter(r => r.w);
+  if (!rows.length) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<h2 id="bookings">Your bookings</h2>' + rows.map(({ b, w }) => {
+    const max = Math.min(10, left(w) + b.qty), opts = Array.from({ length: max }, (_, i) => `<option${i + 1 === b.qty ? ' selected' : ''}>${i + 1}</option>`).join('');
+    return `<div class="wk"><div class="tx"><span>${fmt(w.date)} · ${esc(w.slot)}</span><strong>${esc(w.title)}</strong><span>${b.qty} place${b.qty > 1 ? 's' : ''} · ${money(b.paid)}</span></div>
+<div class="row"><span class="sm">Places</span><select data-q="${b.id}" aria-label="Change number of places for ${esc(w.title)}">${opts}</select><button type="button" class="btn g" data-c="${b.id}">Cancel booking</button><a class="btn g" href="workshop.html?id=${w.id}">View</a></div></div>`;
+  }).join('') + '<p class="sm">On the live site, changes and cancellations to paid bookings follow the cancellation policy and any refund goes back through WooCommerce.</p>';
+  $$('[data-q]', el).forEach(s => s.onchange = () => {
+    const bs = getB(), b = bs.find(x => x.id === s.dataset.q), a = all(), w = a.find(x => x.id === b.wid), n = Number(s.value), unit = b.paid / b.qty;
+    w.booked = (w.booked || 0) + n - b.qty; b.qty = n; b.paid = unit * n; if (put(a)) putB(bs); bookingsBox(); draw();
+  });
+  $$('[data-c]', el).forEach(btn => btn.onclick = () => {
+    if (!confirm('Cancel this booking?')) return;
+    const bs = getB(), b = bs.find(x => x.id === btn.dataset.c), a = all(), w = a.find(x => x.id === b.wid);
+    if (w) w.booked = Math.max(0, (w.booked || 0) - b.qty); put(a); putB(bs.filter(x => x.id !== b.id)); bookingsBox(); draw();
+  });
+}
+bookingsBox();
+draw();
+</script></body></html>

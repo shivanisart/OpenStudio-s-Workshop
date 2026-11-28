@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Conduct a workshop at HVA Studios</title></head><body>
+<header class="nav"><div><a class="logo l" href="index.html" aria-label="HVA home">[HVA LOGO]</a><strong>HVA Studios</strong><a class="l" href="index.html">Attend</a><a class="l" href="hold.html">Conduct a workshop</a></div></header>
+<main class="wrap">
+<div class="top"><h1 id="h1">Conduct a workshop at HVA Studios</h1><p id="intro">Share your skills in our creative hub in Welwyn Garden City. Choose a date, tell us about your workshop, and we'll list it so visitors can book places.</p></div>
+<div class="box" id="mine" hidden></div>
+<div class="cols" id="pick"><div class="box"><div id="cal"></div><p class="sm" style="margin-top:12px"><i class="dt"></i> Workshop already scheduled</p></div><div class="box" id="day" hidden></div></div>
+<form id="f" class="box" hidden novalidate>
+<h2 id="fh">Tell us about your workshop</h2>
+<div class="banner" id="banner"><strong>£16 an hour</strong><span>Includes up to 6 participants. £2 additional for each participant above six.</span><span>Tea and biscuits will be provided.</span></div>
+<label class="f">Your name (shown to visitors as the workshop holder)<input id="host" type="text" maxlength="60"></label>
+<label class="f">Title of workshop<input id="title" type="text" maxlength="100"></label>
+<label class="f">Type of workshop<select id="type"></select></label>
+<label class="f" id="type2w" hidden>Write your own type of workshop<input id="type2" type="text" maxlength="30" placeholder="For example Calligraphy"></label>
+<label class="f">Maximum number of participants<input id="maxp" type="number" min="1" max="20" step="1"><span class="sm" style="font-weight:400">Choose any number up to 20. Participants above six are £2 each, paid to HVA.</span></label>
+<label class="f">Upload an image<input id="img" type="file" accept="image/jpeg,image/png,image/webp"><span class="sm" style="font-weight:400" id="imgnote">JPG, PNG or WebP.</span></label>
+<div class="blocks">
+<fieldset><legend>Who this workshop is for</legend><input class="pt who" type="text" aria-label="Who it is for, point 1" placeholder="Point 1 (up to 15 words)"><input class="pt who" type="text" aria-label="Who it is for, point 2" placeholder="Point 2"><input class="pt who" type="text" aria-label="Who it is for, point 3" placeholder="Point 3"></fieldset>
+<fieldset><legend>What you will learn</legend><input class="pt learn" type="text" aria-label="What you will learn, point 1" placeholder="Point 1 (up to 15 words)"><input class="pt learn" type="text" aria-label="What you will learn, point 2" placeholder="Point 2"><input class="pt learn" type="text" aria-label="What you will learn, point 3" placeholder="Point 3"></fieldset>
+<fieldset><legend>What you will take away</legend><input class="pt take" type="text" aria-label="What you will take away, point 1" placeholder="Point 1 (up to 15 words)"><input class="pt take" type="text" aria-label="What you will take away, point 2" placeholder="Point 2"><input class="pt take" type="text" aria-label="What you will take away, point 3" placeholder="Point 3"></fieldset>
+</div>
+<label class="f">Any additional information<textarea id="info" rows="4"></textarea></label>
+<label class="f">Ticket price per participant (£)<input id="price" type="number" min="2" step="0.5"><span class="sm" style="font-weight:400">What each participant pays. HVA keeps £2 from each ticket and pays you the rest.</span></label>
+<fieldset><legend>Promotion codes (optional)</legend><p class="sm">Offer a discount to friends or past participants. Up to three codes.</p>
+<div class="crow"><input class="code" type="text" placeholder="Code" aria-label="Code 1"><select class="ctype" aria-label="Discount type"><option value="amt">£ off</option><option value="pct">% off</option></select><input class="camt" type="number" min="0" step="0.5" placeholder="Amount" aria-label="Discount amount 1"></div>
+<div class="crow"><input class="code" type="text" placeholder="Code" aria-label="Code 2"><select class="ctype" aria-label="Discount type"><option value="amt">£ off</option><option value="pct">% off</option></select><input class="camt" type="number" min="0" step="0.5" placeholder="Amount" aria-label="Discount amount 2"></div>
+<div class="crow"><input class="code" type="text" placeholder="Code" aria-label="Code 3"><select class="ctype" aria-label="Discount type"><option value="amt">£ off</option><option value="pct">% off</option></select><input class="camt" type="number" min="0" step="0.5" placeholder="Amount" aria-label="Discount amount 3"></div></fieldset>
+<div style="border:2px solid #0F766E;border-radius:16px;padding:20px;margin:16px 0"><strong style="font-size:20px">Review how your visitors page will look</strong><p class="sm" style="margin-bottom:12px">This is what visitors will see. It updates as you type. Check it over before you book and pay.</p><div id="prev"></div></div>
+<div id="agr"><label class="chk"><input type="checkbox" id="a1"> I agree that for each additional participant above six, HVA will be paid £2 per participant.</label><label class="chk"><input type="checkbox" id="a2"> I agree to the studio terms and cancellation policy.</label>
+<div class="note" id="sumbox" style="margin-top:16px"><span id="sum">Choose at least one slot</span></div></div>
+<div class="err" id="err" role="alert"></div>
+<p style="margin-top:16px"><button class="btn wide" id="go">Book &amp; pay</button></p>
+<p style="text-align:center;margin-top:12px"><a class="btn g" id="flyer" href="#">Download a flyer for your event</a></p>
+<p class="sm" style="text-align:center;margin-top:8px">You'll be asked to log in first, so we know who is booking.</p>
+</form>
+<div class="strip"><span>Want to see what's already on?</span><a class="btn g" href="index.html">Attend a workshop</a></div>
+</main>
+<p class="foot">Demo: workshops are saved in this browser only, and payment is not connected yet. On the live site payment goes through WooCommerce. <button type="button" id="reset">Reset demo data</button></p>
+<script src="app.js"></script>
+<script>
+const editId = new URLSearchParams(location.search).get('edit'), ed = editId ? all().find(x => x.id === editId && isMine(x)) : null, denied = editId && !ed, F = $('#f');
+let ym = todayIso().slice(0, 7), sel = ed ? ed.date : '', picked = [], imgData = ed ? ed.img : '';
+const v = k => $('#' + k).value.trim();
+const words = s => s.trim().split(/\s+/).filter(Boolean).slice(0, 15).join(' ');
+const pts = n => $$('.' + n).map(i => words(i.value)).filter(Boolean);
+const codes = () => $$('.crow').map(r => ({ c: $('.code', r).value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20), t: $('.ctype', r).value, v: Number($('.camt', r).value) })).filter(c => c.c && c.v > 0).map(c => ({ ...c, v: c.t === 'pct' ? Math.min(c.v, 100) : c.v }));
+const readImg = f => new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .8)); }; im.onerror = () => res(''); im.src = r.result; }; r.onerror = () => res(''); r.readAsDataURL(f); });
+$('#flyer').href = C.FLYER;
+function mineBox() {
+  const ws = all().filter(isMine).sort((a, b) => a.date < b.date ? 1 : -1), el = $('#mine');
+  if (!ws.length || ed || denied) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<h2>Your workshops</h2>' + ws.map(w => `<div class="wk">${thumb(w)}<div class="tx"><span>${fmt(w.date)} · ${esc(w.slot)}</span><strong>${esc(w.title)}</strong><span>${w.booked || 0} of ${w.maxp} places booked</span></div><div class="row"><a class="btn g" href="workshop.html?id=${w.id}">View</a><a class="btn" href="hold.html?edit=${w.id}">Edit</a></div></div>`).join('');
+}
+mineBox();
+$('#type').innerHTML = '<option value="">Choose a type</option>' + C.TYPES.map(t => `<option>${esc(t)}</option>`).join('') + '<option value="__other">Other (write your own)</option>';
+$('#type').onchange = () => { $('#type2w').hidden = $('#type').value !== '__other'; };
+function chosenType() {
+  let t = $('#type').value;
+  if (t === '__other') {
+    t = $('#type2').value.trim().replace(/\s+/g, ' ').slice(0, 30);
+    const hit = [...C.TYPES, ...all().map(w => w.type)].find(x => x && x.toLowerCase() === t.toLowerCase());
+    t = hit || t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  return t;
+}
+
+function draw() {
+  if (ed) return;
+  cal($('#cal'), { ym, sel, hold: true, onPick: d => { sel = d; picked = []; draw(); }, onNav: x => { ym = x; draw(); } });
+  const day = $('#day'); if (!sel) { day.hidden = true; F.hidden = true; return; }
+  const ws = all().filter(w => w.date === sel), taken = ws.map(w => w.slot);
+  day.hidden = false; F.hidden = false;
+  day.innerHTML = `<h2>${fmt(sel)}</h2><span class="lbl">Already scheduled on this day</span>` + (ws.map(w => `<p><strong>${esc(w.slot)} · ${esc(w.title)}</strong></p>`).join('') || '<p class="sm">Nothing yet. The whole day is free.</p>') +
+    `<span class="lbl">Choose your slot (${C.HOURS} hours each)</span><div class="slots">` + C.SLOTS.map(s => `<button type="button" class="sl${picked.includes(s) ? ' p' : ''}" data-s="${esc(s)}"${taken.includes(s) ? ' disabled' : ''}>${esc(s)}</button>`).join('') + '</div><p class="sm" style="margin-top:8px">You can pick more than one slot if your workshop runs longer.</p>';
+  $$('.sl', day).forEach(b => b.onclick = () => { const s = b.dataset.s; picked = picked.includes(s) ? picked.filter(x => x !== s) : [...picked, s]; draw(); });
+  update();
+}
+function update() {
+  const k = picked.length; $('#sum').textContent = k ? `Studio hire: ${k} slot${k > 1 ? 's' : ''} × ${C.HOURS} hours × £${C.RATE} = ${money(k * C.HOURS * C.RATE)}` : 'Choose at least one slot';
+  $('#prev').innerHTML = `<div class="pv">${imgData ? `<img src="${imgData}" alt="">` : '<div class="th">[Your image]</div>'}<div class="pvt"><strong class="pvh">${esc(v('title') || '[Your workshop title]')}</strong>
+<span class="sm">${sel ? fmt(sel) : '[Date]'}${picked.length ? ' · ' + esc(picked.join(', ')) : ed ? ' · ' + esc(ed.slot) : ''} · Led by ${esc(v('host') || '[your name]')}${chosenType() ? ' · ' + esc(chosenType()) : ''}</span><span class="sm">HVA Studios, 2 Albany Place · Tea and biscuits provided</span>
+<div class="blocks"><div><span class="lbl">Who it's for</span>${list(pts('who'))}</div><div><span class="lbl">What you will learn</span>${list(pts('learn'))}</div><div><span class="lbl">What you will take away</span>${list(pts('take'))}</div></div>
+<strong>${v('price') ? money(v('price')) : '£[price]'} per participant</strong></div></div>`;
+}
+F.addEventListener('input', e => {
+  if (e.target.classList.contains('pt')) { const a = e.target.value.trim().split(/\s+/).filter(Boolean); if (a.length > 15) e.target.value = a.slice(0, 15).join(' '); }
+  if (e.target.id === 'maxp' && Number(e.target.value) > C.MAXP) e.target.value = C.MAXP;
+  update();
+});
+$('#img').onchange = async e => { const f = e.target.files[0]; if (f) { imgData = await readImg(f); $('#imgnote').textContent = imgData ? 'Image added.' : 'That image could not be read.'; update(); } };
+function err(m) { $('#err').textContent = m; }
+
+F.onsubmit = async e => {
+  e.preventDefault(); err('');
+  const title = v('title'), host = v('host'), maxp = Number(v('maxp')), price = Number(v('price'));
+  if (!host || !title) return err('Please add your name and a title for your workshop.');
+  if (!Number.isInteger(maxp) || maxp < 1 || maxp > C.MAXP) return err('The maximum number of participants must be a whole number from 1 to ' + C.MAXP + '.');
+  if (!(price >= C.FEE)) return err('The ticket price must be at least ' + money(C.FEE) + '.');
+  const type = chosenType(); if (!type) return err('Please choose a type of workshop, or write your own.');
+  if (!imgData) return err('Please upload an image for your workshop.');
+  const base = { title, host, type, maxp, price, who: pts('who'), learn: pts('learn'), take: pts('take'), info: v('info'), codes: codes(), img: imgData }, ws = all();
+  if (ed) {
+    const grp = ws.filter(w => w.id === ed.id || (ed.group && w.group === ed.group));
+    if (grp.some(w => (w.booked || 0) > maxp)) return err('Some places are already booked, so the maximum cannot be lower than that.');
+    grp.forEach(w => Object.assign(w, base)); if (!put(ws)) return;
+    location.href = 'workshop.html?id=' + ed.id; return;
+  }
+  if (!sel || !picked.length) return err('Please choose a date and at least one slot.');
+  if (!$('#a1').checked || !$('#a2').checked) return err('Please tick both agreements.');
+  const t = Date.now(), g = 'g' + t; picked.forEach((s, i) => ws.push({ id: 'w' + t + i, group: g, date: sel, slot: s, booked: 0, ...base }));
+  if (!put(ws)) return;
+  location.href = 'workshop.html?id=w' + t + '0';
+};
+
+if (ed) {
+  $('#h1').textContent = 'Edit your workshop'; $('#intro').textContent = 'Changes show on your visitors page straight away.';
+  $('#pick').hidden = true; $('#banner').hidden = true; $('#sumbox').hidden = true; $('#a1').closest('label').hidden = true; $('#a2').closest('label').hidden = true;
+  $('#go').textContent = 'Save changes'; $('#fh').textContent = 'Edit your workshop'; F.hidden = false;
+  $('#host').value = ed.host; if (ed.type && C.TYPES.includes(ed.type)) $('#type').value = ed.type; else if (ed.type) { $('#type').value = '__other'; $('#type2w').hidden = false; $('#type2').value = ed.type; } $('#title').value = ed.title; $('#maxp').value = ed.maxp; $('#price').value = ed.price; $('#info').value = ed.info || '';
+  ['who', 'learn', 'take'].forEach(k => $$('.' + k).forEach((i, n) => i.value = (ed[k] || [])[n] || ''));
+  $$('.crow').forEach((r, n) => { const c = (ed.codes || [])[n]; if (c) { $('.code', r).value = c.c; $('.ctype', r).value = c.t; $('.camt', r).value = c.v; } });
+  $('#imgnote').textContent = 'Leave empty to keep the current image.'; update();
+} else { draw(); update(); }
+if (denied) { $('#pick').hidden = true; F.hidden = true; $('#intro').textContent = 'You can only edit workshops that you created. Go back to Conduct a workshop to see yours.'; }
+</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>Workshop at HVA Studios</title></head><body>
+<header class="nav"><div><a class="logo l" href="index.html" aria-label="HVA home">[HVA LOGO]</a><strong>HVA Studios</strong><a class="l" href="index.html">Attend</a><a class="l" href="hold.html">Conduct a workshop</a></div></header>
+<main class="wrap" id="main"></main>
+<p class="foot">Demo: workshops are saved in this browser only, and payment is not connected yet. On the live site payment goes through WooCommerce. <button type="button" id="reset">Reset demo data</button></p>
+<script src="app.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id'), main = $('#main');
+let w = all().find(x => x.id === id);
+if (!w) main.innerHTML = '<p>That workshop could not be found. <a href="index.html">See all workshops</a></p>'; else show();
+function unit() {
+  const k = $('#code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), c = (w.codes || []).find(x => x.c === k); let p = w.price;
+  if (c) p -= c.t === 'pct' ? p * c.v / 100 : c.v;
+  return { p: Math.max(C.FEE, Math.round(p * 100) / 100), c, k };
+}
+function upd() {
+  const u = unit(); $('#pp').textContent = u.p.toFixed(2); $('#tot').textContent = money(u.p * Number($('#qty').value));
+  $('#cmsg').textContent = !u.k ? '' : u.c ? 'Code applied.' : 'That code is not recognised.';
+}
+function show(notice) {
+  const l = left(w), opts = Array.from({ length: Math.min(l, 10) }, (_, i) => `<option>${i + 1}</option>`).join('');
+  main.innerHTML = (notice ? `<div class="note">${notice}</div>` : '') + `<p><a href="index.html">&larr; All workshops</a></p>
+<div class="hero"><div>${w.img ? `<img class="himg" src="${w.img}" alt="">` : '<div class="th big">Workshop image</div>'}</div>
+<div><span class="lbl" style="margin-top:0">Workshop</span><h1>${esc(w.title)}</h1>
+<div class="meta"><div><b>Date</b> ${fmt(w.date)}</div><div><b>Time</b> ${esc(w.slot)}</div><div><b>Where</b> HVA Studios, 2 Albany Place, Welwyn Garden City</div><div><b>Led by</b> ${esc(w.host)}</div>${w.type ? `<div><b>Type</b> ${esc(w.type)}</div>` : ''}<div><b>Includes</b> Tea and biscuits</div></div>
+<div class="box" style="margin-bottom:12px"><div class="row between"><strong class="big">£<span id="pp"></span> <span class="sm">per participant</span></strong><span class="sm">${l ? l + ' places left' : 'Fully booked'}</span></div>
+${l ? `<label class="f">Places<select id="qty">${opts}</select></label>
+<label class="f">Promotion code (optional)<input id="code" type="text" maxlength="20"></label><p id="cmsg" class="sm"></p>
+<div class="tot"><span>Total</span><strong id="tot"></strong></div><button class="btn wide" id="book">Book places</button>
+<p class="sm" style="text-align:center;margin-top:8px">You'll be asked to log in first, so we know who is booking.</p>` : '<p style="margin-top:14px"><button class="btn wide" disabled>Fully booked</button></p>'}</div>
+${isMine(w) ? `<a class="btn g" href="hold.html?edit=${w.id}">Edit this workshop</a>` : ''}</div></div>
+<div class="three"><div class="box"><h2>Who this workshop is for</h2>${list(w.who)}</div><div class="box"><h2>What you will learn</h2>${list(w.learn)}</div><div class="box"><h2>What you will take away</h2>${list(w.take)}</div></div>
+${w.info ? `<div class="box"><h2>Additional information</h2><p>${esc(w.info)}</p></div>` : ''}`;
+  if (l) { $('#qty').onchange = upd; $('#code').oninput = upd; upd();
+    $('#book').onclick = () => {
+      const u = unit(), q = Number($('#qty').value);
+      if (u.k && !u.c) { $('#cmsg').textContent = 'That code is not recognised.'; return; }
+      const a = all(), x = a.find(z => z.id === w.id); x.booked = (x.booked || 0) + q; if (!put(a)) return; w = x;
+      const bs = getB(); bs.push({ id: 'b' + Date.now(), wid: x.id, qty: q, paid: u.p * q }); putB(bs);
+      show(`Demo booking: ${q} place${q > 1 ? 's' : ''} held for ${money(u.p * q)}. On the live site this step goes to the WooCommerce checkout. You can change or cancel it under Your bookings on the <a href="index.html">Attend</a> page.`);
+    }; }
+}
+</script></body></html>
